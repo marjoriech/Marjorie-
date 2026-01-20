@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Felicitaciones Graduado</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        h1 {
+            color: #243b55;
+            animation: latido 2s infinite;
+        }
+
+        p {
+            font-size: 18px;
+            color: #444;
+        }
+
+        button, a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        button {
+            border: none;
+            background: #243b55;
+            color: white;
+        }
+
+        a {
+            background: #1abc9c;
+            color: white;
+        }
+
+        button:hover, a:hover {
+            transform: scale(1.1);
+        }
+
+        .mensaje {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #1abc9c;
+            display: none;
+            font-weight: bold;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .gorro {
+            position: absolute;
+            top: -50px;
+            font-size: 32px;
+            animation: caer linear infinite;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="tarjeta">
+    <h1>🎓 ¡Feliz Graduación! 🎉</h1>
+    <p>
+        Este día es el reflejo de tu esfuerzo y dedicación.
+    </p>
+
+    <button onclick="felicitar()">🎉 Enviar Felicitaciones 🎉</button>
+
+    <div class="mensaje" id="mensaje">
+        🌟 ¡Estoy muy orgullosa de ti! 🎓✨
+    </div>
+
+    <br>
+    <a href="mensaje.html">👉 Haz clic aquí</a>
+</div>
+
+<script>
+    function crearGorro() {
+        const gorro = document.createElement("div");
+        gorro.classList.add("gorro");
+        gorro.innerHTML = "🎓";
+        gorro.style.left = Math.random() * 100 + "vw";
+        gorro.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(gorro);
+
+        setTimeout(() => gorro.remove(), 6000);
+    }
+
+    setInterval(crearGorro, 500);
+
+    function felicitar() {
+        document.getElementById("mensaje").style.display = "block";
+        for (let i = 0; i < 15; i++) crearGorro();
+    }
+</script>
+
+</body>
+</html>
